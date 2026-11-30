@@ -10,8 +10,13 @@ writeFileSync("public/content.js", "/* Generado desde content/site.json — edit
 console.log("✓ public/content.js generado");
 
 if (process.env.TINA_CLIENT_ID && process.env.TINA_TOKEN) {
-  execSync("npx tinacms build", { stdio: "inherit" });
-  console.log("✓ Editor Tina compilado en /admin");
+  try {
+    execSync("npx tinacms build", { stdio: "inherit" });
+    console.log("✓ Editor Tina compilado en /admin");
+  } catch (e) {
+    // El sitio se publica aunque el editor falle; el error queda en el log de Vercel.
+    console.error("✗ No se pudo compilar el editor Tina (ver mensajes arriba). El sitio se publica sin /admin.");
+  }
 } else {
   console.warn("⚠ TINA_CLIENT_ID / TINA_TOKEN no configurados: se publica el sitio sin /admin.");
 }
