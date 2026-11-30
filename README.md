@@ -1,16 +1,22 @@
-# AVIART WEEK 2027 — sitio público
+# AVIART WEEK 2027
 
-Versión pública del sitio, sin editor. Se publica en Vercel automáticamente con cada cambio en `main`.
+Sitio oficial de AVIART WEEK 2027. Es estático, se edita con TinaCMS y se publica en Vercel.
 
-## Cómo se actualiza
-1. El contenido se edita en el editor de AVIART (el enlace privado en Claude, botón "Editar sitio").
-2. Al pedir "publica en Vercel", se exporta lo guardado en el editor (textos, fotos, logos, videos, tipografías) y se sube a este repositorio.
-3. Vercel detecta el cambio y actualiza el sitio.
+## Editar el contenido
+Entra a **https://TU-SITIO.vercel.app/admin** e inicia sesión con tu cuenta de Tina Cloud. Al guardar, Tina hace commit en este repositorio y Vercel vuelve a publicar el sitio en uno o dos minutos.
 
-## Archivos
-- `index.html`: diseño y animaciones.
-- `content.js`: contenido base.
-- `published.js`: contenido publicado desde el editor. Se genera automáticamente, no se edita a mano.
-- `assets/`, `media/`: logotipo y archivos subidos.
+Todo el contenido vive en `content/site.json`: textos ES/EN, fechas, fotos, logos, agenda, patrocinadores y Relive. Las fotos y videos que se suben quedan en `public/media/`.
 
-Sitio estático: no requiere build. En Vercel: Framework Preset "Other", sin build command.
+## Estructura
+- `public/index.html`: diseño y animaciones.
+- `content/site.json`: contenido. Lo edita Tina.
+- `content/fonts.json` (opcional): rutas de la tipografía Artegra.
+- `tina/config.ts`: campos del editor.
+- `tools/build.mjs`: genera `public/content.js` y, si Tina Cloud está configurado, compila `/admin`.
+
+## Vercel
+`vercel.json` ya define el build (`npm run build`) y la carpeta de salida (`public`). Variables de entorno necesarias para el editor:
+- `TINA_CLIENT_ID`
+- `TINA_TOKEN` (token de solo lectura)
+
+Sin esas variables, el sitio se publica igual, pero sin `/admin`.

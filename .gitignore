@@ -1,0 +1,5 @@
+node_modules/
+public/admin/
+public/content.js
+tina/__generated__/
+.env
