@@ -60,8 +60,7 @@
         "es": "Una experiencia de golf que reúne elegancia, tradición y conexiones que trascienden el campo.",
         "en": "A golf experience bringing together elegance, tradition and connections that extend beyond the course."
       },
-      "image": "/media/Sofisticado-encuentro-de-golf-al-atardecer.png",
-      "agenda": []
+      "image": "/media/Sofisticado-encuentro-de-golf-al-atardecer.png"
     },
     {
       "id": "day-02",
@@ -93,9 +92,10 @@
       "name": "Art Night",
       "tone": "art",
       "note": {
-        "es": "Cóctel privado",
-        "en": "A private cocktail"
+        "es": "Una velada exclusiva donde el arte contemporáneo, la creatividad y las conexiones se encuentran en una atmósfera íntima y sofisticada.",
+        "en": "An exclusive evening where contemporary art, creativity and meaningful connections come together in an intimate, sophisticated a"
       },
+      "image": "/media/3.png",
       "agenda": []
     },
     {
