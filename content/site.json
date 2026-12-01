@@ -5,6 +5,7 @@
     "logo": "/media/aviart-logo.svg"
   },
   "event": {
+    "startDate": "2027-11-16T02:01:11.231Z",
     "countdownPreview": true,
     "location": {
       "es": "México",
