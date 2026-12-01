@@ -14,9 +14,8 @@
   "hero": {
     "video": {
       "src": "/media/1130-(3).mp4",
-      "poster": "/media/7b5e0c60-2e7e-47d5-af94-08bc15dc8fc8_still.HEIC"
-    },
-    "image": "/media/aviart.mp4"
+      "poster": "/media/1.png"
+    }
   },
   "evolution": {
     "lead": {
