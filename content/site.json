@@ -53,6 +53,10 @@
       "num": "01",
       "name": "Golf Day",
       "tone": "golf",
+      "note": {
+        "es": "Una experiencia de golf que reúne elegancia, tradición y conexiones que trascienden el campo.",
+        "en": "A golf experience bringing together elegance, tradition and connections that extend beyond the course."
+      },
       "image": "/media/Sofisticado-encuentro-de-golf-al-atardecer.png",
       "agenda": []
     },
