@@ -74,7 +74,7 @@
       "image": "/media/Sofisticado-encuentro-de-golf-al-atardecer.png",
       "agenda": [
         {
-          "time": "17:00",
+          "time": "13:00",
           "title": {
             "es": "Lunes 15 Noviembre",
             "en": "Monday, November 15th "
@@ -82,10 +82,7 @@
           "description": {
             "es": "Desde la bienvenida y el inicio del recorrido hasta los momentos de convivencia y networking, cada actividad invita a compartir experiencias, fortalecer conexiones y disfrutar de un día extraordinario.",
             "en": "From the welcome reception and the first tee-off to moments of networking and socializing, every activity is an opportunity to share experiences, build connections and enjoy an exceptional day."
-          },
-          "participants": [
-            "30"
-          ]
+          }
         }
       ]
     },
