@@ -124,7 +124,11 @@
           "es": "Artistas",
           "en": "Artists"
         },
-        "images": []
+        "images": [
+          "/media/LEON-KAMPF-BN.png",
+          "/media/Logotipo-Corona$-Exclusivo-Con-Firma.png",
+          "/media/Firma-manuscrita-blanca-«Paval».png"
+        ]
       },
       {
         "key": "brands",
