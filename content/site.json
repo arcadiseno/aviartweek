@@ -99,7 +99,15 @@
         "en": "A celebration of fine dining, where every flavor, every detail and every moment become part of a unique experience."
       },
       "image": "/media/400a875f-ba8f-4249-a6ae-11210c071c9f.png",
-      "agenda": []
+      "agenda": [
+        {
+          "time": "20:00 hrs",
+          "title": {
+            "es": "Martes 16 Noviembre",
+            "en": "Tuesday, November 16th "
+          }
+        }
+      ]
     },
     {
       "id": "day-03",
