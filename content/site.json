@@ -11,7 +11,9 @@
       "en": "Mexico"
     }
   },
-  "hero": {},
+  "hero": {
+    "image": "/media/aviart.mp4"
+  },
   "evolution": {
     "lead": {
       "es": "AVIART conecta aviación privada, arte, lujo, negocios y experiencias exclusivas.",
