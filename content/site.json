@@ -5,7 +5,7 @@
     "logo": "/media/aviart-logo.svg"
   },
   "event": {
-    "countdownPreview": false,
+    "countdownPreview": true,
     "location": {
       "es": "México",
       "en": "Mexico"
