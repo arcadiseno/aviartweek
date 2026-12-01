@@ -222,7 +222,12 @@
     ]
   },
   "contact": {},
-  "social": [],
+  "social": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/aviartweek/"
+    }
+  ],
   "legal": {},
   "forms": {
     "sponsor": {},
