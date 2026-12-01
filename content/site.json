@@ -5,8 +5,11 @@
     "logo": "/media/aviart-logo.svg"
   },
   "event": {
-    "countdownPreview": true,
-    "location": {}
+    "countdownPreview": false,
+    "location": {
+      "es": "México",
+      "en": "Mexico"
+    }
   },
   "hero": {},
   "evolution": {
@@ -132,23 +135,23 @@
   },
   "tickets": {
     "salesEnabled": false,
-    "tiers": [],
     "waitlist": {
       "enabled": true
-    }
+    },
+    "tiers": []
   },
   "sponsors": [],
   "partners": [],
   "memories": {
     "editions": [
       {
-        "num": "2026",
         "year": "2026",
+        "num": "2026",
         "media": []
       },
       {
-        "num": "2025",
         "year": "2025",
+        "num": "2025",
         "media": []
       }
     ]
