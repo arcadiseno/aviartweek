@@ -104,9 +104,10 @@
       "name": "AVIART Gala",
       "tone": "gala",
       "note": {
-        "es": "El evento principal",
-        "en": "The main event"
+        "es": "Una noche extraordinaria donde la aviación privada, el arte y el networking convergen para celebrar las conexiones y experiencias que distinguen a AVIART.",
+        "en": "The main eventAn extraordinary evening where private aviation, art and networking come together to celebrate the connections and experiences that define AVIART."
       },
+      "image": "/media/4.png",
       "agenda": []
     }
   ],
