@@ -248,15 +248,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .row .o{color:transparent;-webkit-text-stroke:1.5px var(--champ)}
 .row .s{color:var(--ivory)}
 .row .d{color:var(--champ);font-size:.45em;vertical-align:.45em}
-.cats{list-style:none;margin:0;padding:0 var(--pad);border-top:1px solid var(--line-d)}
-.cats li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,2.6vw,36px) 0;border-bottom:1px solid var(--line-d);cursor:default;transition:padding .6s var(--ease),color .4s}
-.cats li .x{font-size:clamp(30px,4.6vw,76px);transition:transform .7s var(--ease)}
-.cats li small{font:500 11px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--mute-d)}
-.cats li:hover{color:var(--champ)}
-.cats li:hover .x{transform:translateX(clamp(10px,2vw,30px))}
-.peek{position:fixed;left:0;top:0;z-index:40;width:clamp(200px,22vw,340px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .4s,transform .6s var(--ease)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media(max-width:860px){.com-head{grid-template-columns:1fr}.peek{display:none}}
+.belts{border-top:1px solid var(--line-d)}
+.belt{display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line-d)}
+.belt-h{display:flex;align-items:baseline;gap:16px;padding:clamp(22px,3vw,40px) var(--pad);border-right:1px solid var(--line-d);height:100%}
+.belt-h small{font:500 11px/1 var(--text);letter-spacing:.2em;color:var(--champ)}
+.belt-h .x{font-size:clamp(24px,2.6vw,42px);margin:0}
+.belt-track{overflow:hidden;padding:clamp(18px,2.4vw,30px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.belt-run{display:flex;align-items:center;width:max-content;animation:mq var(--dur,40s) linear infinite;animation-direction:var(--dir,normal)}
+.belt:hover .belt-run{animation-play-state:paused}
+.lg{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;width:clamp(130px,13vw,210px);height:clamp(64px,6.5vw,96px);margin-right:clamp(32px,4.5vw,72px);text-decoration:none}
+.lg img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:brightness(0) invert(.94);opacity:.72;transition:opacity .5s,filter .5s,transform .6s var(--ease)}
+.lg:hover img{opacity:1;filter:none;transform:scale(1.06)}
+.lg.ph{border:1px dashed rgba(245,240,231,.2);border-radius:999px;font:500 10px/1.3 var(--text);letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,231,.38);text-align:center;padding:0 14px}
+@media(max-width:860px){.com-head{grid-template-columns:1fr}.belt{grid-template-columns:1fr}.belt-h{border-right:0;padding-bottom:0}}
 
 /* tickets */
 .tix{overflow:hidden;text-align:center}
@@ -480,9 +484,8 @@ footer{background:var(--black);color:var(--ivory);padding:clamp(80px,9vw,130px) 
     <p class="rv" data-i="comText"></p>
   </div>
   <div class="rows x" aria-hidden="true"><div class="row" id="row1"></div><div class="row" id="row2"></div></div>
-  <ul class="cats" id="cats"></ul>
+  <div class="belts" id="belts"></div>
 </section>
-<div class="peek" id="peek" aria-hidden="true"></div>
 
 <!-- TICKETS -->
 <section class="band champ tix" id="tickets">
@@ -745,7 +748,16 @@ const render = () => {
   const words=cats.map(c=>L(c.label));
   const rowHTML=(off)=>Array.from({length:3}).map(()=>words.map((w,i)=>`<span class="${(i+off)%2?'o':'s'}">${esc(w)}</span><span class="d">✦</span>`).join('')).join('');
   $('#row1').innerHTML=rowHTML(0); $('#row2').innerHTML=rowHTML(1);
-  $('#cats').innerHTML = cats.map((c,i)=>`<li data-k="${i}"><span class="x">${esc(L(c.label))}</span><small>0${i+1}</small></li>`).join('');
+  // logo belts: one running strip per category; empty categories show reserved slots
+  $('#belts').innerHTML = cats.map((c,i)=>{
+    const logos=(c.images||[]).filter(Boolean);
+    const one = logos.length ? logos.map(src=>`<span class="lg"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`)
+                             : Array.from({length:4},()=>`<span class="lg ph">${esc(t('logoSoon'))}</span>`);
+    let seq=[...one]; while(seq.length<8) seq=seq.concat(one);
+    const dur=Math.max(24, seq.length*5);
+    return `<div class="belt"><div class="belt-h"><small>0${i+1}</small><h3 class="x">${esc(L(c.label))}</h3></div>
+      <div class="belt-track"><div class="belt-run" style="--dur:${dur}s;--dir:${i%2?'reverse':'normal'}">${seq.join('')}${seq.join('')}</div></div></div>`;
+  }).join('');
 
   // tickets
   const T=C.tickets||{};
@@ -866,19 +878,12 @@ const navLinks=$$('#navLinks a');
 const secIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) navLinks.forEach(l=>l.toggleAttribute('aria-current',l.getAttribute('href')==='#'+en.target.id)); }),{rootMargin:'-45% 0px -50%'});
 ['about','week','agenda','community','sponsor','relive','contact'].forEach(id=>secIO.observe(document.getElementById(id)));
 
-/* community peek */
-const peek=$('#peek'); let px=0,py=0,cx=0,cy=0,peekRaf=null;
-$('#cats').addEventListener('mouseover',e=>{ const li=e.target.closest('li'); if(!li) return; const c=(C.community?.categories||[])[+li.dataset.k];
-  const img=c?.images?.[0]; peek.innerHTML=`<div class="plate">${plate(img,['art','gala','golf','dinner'][+li.dataset.k%4],img?'':t('photoSlot'))}</div>`; peek.classList.add('on'); });
-$('#cats').addEventListener('mouseleave',()=>peek.classList.remove('on'));
-addEventListener('mousemove',e=>{ px=e.clientX; py=e.clientY; if(!peekRaf) peekRaf=requestAnimationFrame(movePeek); },{passive:true});
-function movePeek(){ cx+=(px-cx)*.18; cy+=(py-cy)*.18; peek.style.left=cx+'px'; peek.style.top=cy+'px'; cur.style.transform=`translate(${px}px,${py}px)`; peekRaf=(Math.abs(px-cx)+Math.abs(py-cy)>.5)?requestAnimationFrame(movePeek):null; }
-
 /* cursor */
 const cur=$('#cur');
 if(!reduce && matchMedia('(pointer:fine)').matches){
   addEventListener('mousemove',()=>{ cur.style.opacity=1; },{once:true});
-  document.addEventListener('mouseover',e=>{ cur.classList.toggle('big',!!e.target.closest('a,button,.tile,.cats li')); });
+  addEventListener('mousemove',e=>{ cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; },{passive:true});
+  document.addEventListener('mouseover',e=>{ cur.classList.toggle('big',!!e.target.closest('a,button,.tile,.lg')); });
 }
 
 /* ---------- animations ---------- */
@@ -941,7 +946,7 @@ function build(){
     // community rows
     gsap.fromTo('#row1',{xPercent:0},{xPercent:-25,ease:'none',scrollTrigger:{trigger:'.rows',start:'top bottom',end:'bottom top',scrub:true}});
     gsap.fromTo('#row2',{xPercent:-25},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.rows',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.from('.cats li',{y:40,opacity:0,stagger:.1,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#cats',start:'top 85%'}});
+    gsap.from('.belt',{y:40,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#belts',start:'top 85%'}});
     // tickets big word
     gsap.fromTo('#tixBig',{xPercent:10},{xPercent:-30,ease:'none',scrollTrigger:{trigger:'#tickets',start:'top bottom',end:'bottom top',scrub:true}});
     // footer letters

@@ -166,14 +166,6 @@
           "en": "Partners"
         },
         "images": []
-      },
-      {
-        "key": "guests",
-        "label": {
-          "es": "Invitados",
-          "en": "Guests"
-        },
-        "images": []
       }
     ]
   },
@@ -248,7 +240,7 @@
       "agendaNote": "Horarios, actividades y participantes se publicarán aquí una vez confirmados.",
       "comKicker": "Nuestra comunidad",
       "comTitle": "Quiénes han sido parte de AVIART",
-      "comText": "A lo largo de sus ediciones, AVIART ha reunido a artistas, marcas, aliados e invitados que han formado parte de cada experiencia.",
+      "comText": "A lo largo de sus ediciones, AVIART ha reunido a artistas, marcas y aliados que han formado parte de cada experiencia.",
       "comHover": "Pasa el cursor para ver",
       "tixKicker": "Boletos y accesos",
       "tixTitle": "Boletos próximamente",
@@ -302,7 +294,8 @@
       "menu": "Menú",
       "close": "Cerrar",
       "prev": "Anterior",
-      "next": "Siguiente"
+      "next": "Siguiente",
+      "logoSoon": "Logo próximamente"
     },
     "en": {
       "navAbout": "AVIART",
@@ -339,7 +332,7 @@
       "agendaNote": "Schedule, activities and participants will be published here once confirmed.",
       "comKicker": "Our community",
       "comTitle": "Those who have been part of AVIART",
-      "comText": "Across its editions, AVIART has brought together artists, brands, partners and guests who have been part of every experience.",
+      "comText": "Across its editions, AVIART has brought together artists, brands and partners who have been part of every experience.",
       "comHover": "Hover to view",
       "tixKicker": "Tickets & access",
       "tixTitle": "Tickets coming soon",
@@ -393,7 +386,8 @@
       "menu": "Menu",
       "close": "Close",
       "prev": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "logoSoon": "Logo coming soon"
     }
   }
 }

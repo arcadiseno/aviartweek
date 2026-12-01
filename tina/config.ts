@@ -89,7 +89,8 @@ const UI_FIELDS = [
       { type: "string", name: "menu", label: "Men\u00fa" },
       { type: "string", name: "close", label: "Cerrar" },
       { type: "string", name: "prev", label: "Anterior" },
-      { type: "string", name: "next", label: "Siguiente" }
+      { type: "string", name: "next", label: "Siguiente" },
+      { type: "string", name: "logoSoon", label: "Logo próximamente" }
 ];
 
 /* ------------------------------------------------------------------
@@ -205,7 +206,7 @@ export default defineConfig({
             fields: [{
               type: "object", name: "categories", label: "Categorías", list: true,
               ui: { itemProps: (i: any) => ({ label: i?.label?.es || "Categoría" }) },
-              fields: [str("key", "Clave (no cambiar)"), bi("label", "Nombre"), { type: "image", name: "images", label: "Fotos", list: true }],
+              fields: [str("key", "Clave (no cambiar)"), bi("label", "Nombre"), { type: "image", name: "images", label: "Logotipos (PNG transparente o SVG)", description: "Aparecen en un cintillo corriendo. Se muestran en blanco sobre negro.", list: true }],
             }],
           },
           {
