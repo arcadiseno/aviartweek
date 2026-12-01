@@ -51,7 +51,8 @@
     },
     "video": {
       "url": "",
-      "src": "/media/1130-(3).mp4"
+      "src": "/media/1130-(3).mp4",
+      "poster": "/media/Captura-de-pantalla-30.11.2026-a-20.05.19-p.m.png"
     },
     "photos": [
       "/media/_DSC2261-Enhanced-NR.jpg",
