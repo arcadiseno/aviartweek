@@ -81,9 +81,10 @@
       "name": "Women's Experience",
       "tone": "hangar",
       "note": {
-        "es": "Wellness en un hangar",
-        "en": "Wellness in a hangar"
+        "es": "Un encuentro dedicado al bienestar femenino, donde el movimiento, el equilibrio y la conexión se viven en un escenario extraordinario.",
+        "en": "A gathering dedicated to women's well-being, where movement, balance and connection come together in an extraordinary setting."
       },
+      "image": "/media/Yoga-al-atardecer-junto-al-jet.png",
       "agenda": []
     },
     {
