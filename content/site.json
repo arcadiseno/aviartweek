@@ -69,9 +69,10 @@
       "name": "The Dinner",
       "tone": "dinner",
       "note": {
-        "es": "Experiencia gastronómica de alta cocina, concepto Michelin",
-        "en": "A haute cuisine experience, Michelin concept"
+        "es": "Una celebración de la alta gastronomía, donde cada sabor, cada detalle y cada momento forman parte de una experiencia única.",
+        "en": "A celebration of fine dining, where every flavor, every detail and every moment become part of a unique experience."
       },
+      "image": "/media/400a875f-ba8f-4249-a6ae-11210c071c9f.png",
       "agenda": []
     },
     {
