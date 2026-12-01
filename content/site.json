@@ -167,7 +167,14 @@
           "es": "Marcas",
           "en": "Brands"
         },
-        "images": []
+        "images": [
+          "/media/Logotipo-inmobiliario-Arbore-Real-Estate.png",
+          "/media/KOW.png",
+          "/media/PENINSULA.png",
+          "/media/aurum1.png",
+          "/media/SOCOL.png",
+          "/media/Vida_saborizada_logo_Bco-(2)-(2).png"
+        ]
       },
       {
         "key": "partners",
