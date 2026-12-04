@@ -295,7 +295,11 @@
       }
     ]
   },
-  "contact": {},
+  "contact": {
+    "email": "info@globaljetset.com",
+    "phone": "5662256517",
+    "whatsapp": "+525662256517"
+  },
   "social": [
     {
       "label": "Instagram",
