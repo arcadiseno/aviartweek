@@ -203,7 +203,13 @@
       {
         "label": {
           "es": "Invitados"
-        }
+        },
+        "images": [
+          "/media/Diseño-sin-título12.png",
+          "/media/Dentprofcare_blanco_HD.png",
+          "/media/logos.png",
+          "/media/logos-(1).png"
+        ]
       }
     ]
   },
