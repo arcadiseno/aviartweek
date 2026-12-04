@@ -173,7 +173,11 @@
           "/media/PENINSULA.png",
           "/media/aurum1.png",
           "/media/SOCOL.png",
-          "/media/Vida_saborizada_logo_Bco-(2)-(2).png"
+          "/media/Vida_saborizada_logo_Bco-(2)-(2).png",
+          "/media/Diseño-sin-título.png",
+          "/media/Diseño-sin-título-(1).png",
+          "/media/Diseño-sin-título-(2).png",
+          "/media/Diseño-sin-título-(3).png"
         ]
       },
       {
@@ -181,14 +185,6 @@
         "label": {
           "es": "Aliados",
           "en": "Partners"
-        },
-        "images": []
-      },
-      {
-        "key": "guests",
-        "label": {
-          "es": "Invitados",
-          "en": "Guests"
         },
         "images": []
       }
