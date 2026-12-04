@@ -221,6 +221,10 @@
           {
             "src": "/media/aviart-2.png",
             "type": "image"
+          },
+          {
+            "src": "/media/aviart-3.png",
+            "type": "image"
           }
         ]
       },
