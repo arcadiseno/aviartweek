@@ -229,10 +229,6 @@
           {
             "src": "/media/aviart-4.png",
             "type": "image"
-          },
-          {
-            "src": "/media/aviart-5.png",
-            "type": "image"
           }
         ]
       },
@@ -243,7 +239,12 @@
           "url": "https://youtu.be/A5Zw_0vxYus",
           "poster": "/media/_DSC2261-Enhanced-NR.jpg"
         },
-        "media": []
+        "media": [
+          {
+            "src": "/media/_DSC3583-Enhanced-NR.jpg",
+            "type": "image"
+          }
+        ]
       }
     ]
   },
